@@ -49,11 +49,11 @@ HTML_UI = """
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-  <title>J.A.R.V.I.S. // GOAT</title>
+  <title>J.A.R.V.I.S. // GOAT SUITE</title>
   <style>
     :root {
       --bg: #040911;
-      --panel: rgba(9, 24, 44, 0.9);
+      --panel: rgba(9, 24, 44, 0.92);
       --cyan: #00f0ff;
       --gold: #ffb703;
       --cyan-dim: rgba(0, 240, 255, 0.24);
@@ -64,93 +64,120 @@ HTML_UI = """
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body {
-      background: radial-gradient(circle at 50% 10%, #0d2647 0%, var(--bg) 70%);
+      background: radial-gradient(circle at 50% 8%, #0d2647 0%, var(--bg) 72%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 14px 12px 24px;
+      padding: 12px 10px 26px;
     }
-    .container { width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 12px; }
+    .container { width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 11px; }
     header {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
       background: var(--panel); border: 1px solid var(--cyan-dim);
-      border-radius: 14px; padding: 12px 16px;
+      border-radius: 14px; padding: 11px 15px;
     }
-    .title { font-size: 1.15rem; font-weight: 800; letter-spacing: 3px; color: var(--cyan); }
+    .title { font-size: 1.12rem; font-weight: 800; letter-spacing: 3px; color: var(--cyan); }
     .goat-tag {
       font-size: 0.65rem; background: rgba(255, 183, 3, 0.18); color: var(--gold);
       border: 1px solid rgba(255, 183, 3, 0.5); padding: 2px 7px; border-radius: 6px; margin-left: 7px;
     }
-    .right-head { display: flex; align-items: center; gap: 8px; }
+    .right-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .mini-btn {
+      background: rgba(0, 240, 255, 0.1); border: 1px solid var(--cyan-dim); color: var(--text);
+      border-radius: 8px; padding: 5px 9px; font-size: 0.75rem; cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--cyan); }
     .install-btn {
-      display: none; background: rgba(0, 240, 255, 0.18);
+      display: none; background: rgba(0, 240, 255, 0.2);
       border: 1px solid var(--cyan); color: var(--cyan);
-      border-radius: 8px; padding: 5px 10px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+      border-radius: 8px; padding: 5px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
     }
-    .voice-toggle {
-      background: transparent; border: 1px solid var(--cyan-dim); color: var(--text);
-      border-radius: 8px; padding: 5px 9px; font-size: 0.76rem; cursor: pointer;
-    }
-    .status { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .status { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--muted); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
 
-    .core-wrapper { display: flex; flex-direction: column; align-items: center; padding: 4px 0; }
+    .top-hud {
+      display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center;
+      background: var(--panel); border: 1px solid var(--cyan-dim); border-radius: 14px; padding: 10px 14px;
+    }
+    @media (max-width: 540px) { .top-hud { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
     .reactor {
-      width: 92px; height: 92px; border-radius: 50%; border: 3px solid var(--cyan);
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.35), inset 0 0 20px rgba(0, 240, 255, 0.35);
-      display: flex; align-items: center; justify-content: center; position: relative;
+      width: 78px; height: 78px; border-radius: 50%; border: 3px solid var(--cyan);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.35), inset 0 0 18px rgba(0, 240, 255, 0.35);
+      display: flex; align-items: center; justify-content: center; position: relative; margin: 0 auto;
     }
     .reactor::before {
-      content: ""; width: 60px; height: 60px; border-radius: 50%;
+      content: ""; width: 50px; height: 50px; border-radius: 50%;
       border: 2px dashed var(--cyan); animation: spin 10s linear infinite;
     }
     .reactor::after {
-      content: ""; position: absolute; width: 24px; height: 24px; border-radius: 50%;
+      content: ""; position: absolute; width: 20px; height: 20px; border-radius: 50%;
       background: radial-gradient(circle, #ffffff 0%, var(--cyan) 70%, transparent 100%);
     }
-    .reactor.busy { animation: pulse 0.85s ease-in-out infinite alternate; }
+    .reactor.busy { animation: pulse 0.8s ease-in-out infinite alternate; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes pulse { from { transform: scale(0.95); } to { transform: scale(1.07); } }
-    .core-label { margin-top: 7px; font-size: 0.74rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+    @keyframes pulse { from { transform: scale(0.95); } to { transform: scale(1.08); } }
+    .core-label { font-size: 0.74rem; letter-spacing: 1.5px; color: var(--cyan); text-transform: uppercase; margin-bottom: 4px; }
+    .clock-line { font-size: 0.85rem; color: var(--muted); }
 
-    .timer-banner {
-      display: none; justify-content: space-between; align-items: center;
+    .banner {
+      display: none; justify-content: space-between; align-items: center; gap: 10px;
       background: rgba(255, 183, 3, 0.14); border: 1px solid var(--gold);
-      color: var(--gold); padding: 9px 14px; border-radius: 12px; font-size: 0.88rem; font-weight: 600;
+      color: var(--gold); padding: 8px 14px; border-radius: 12px; font-size: 0.86rem; font-weight: 600;
     }
 
-    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    @media (max-width: 520px) { .quick-grid { grid-template-columns: repeat(2, 1fr); } }
+    .tabs { display: flex; gap: 6px; }
+    .tab-btn {
+      flex: 1; background: var(--panel); border: 1px solid var(--cyan-dim); color: var(--muted);
+      padding: 8px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { color: var(--cyan); border-color: var(--cyan); background: rgba(0, 240, 255, 0.12); }
+
+    .panel-view { display: none; flex-direction: column; gap: 10px; }
+    .panel-view.active { display: flex; }
+
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    @media (max-width: 640px) { .quick-grid { grid-template-columns: repeat(2, 1fr); } }
     .quick-btn {
       background: var(--panel); border: 1px solid var(--cyan-dim); color: var(--text);
-      padding: 9px 11px; border-radius: 11px; font-size: 0.83rem; cursor: pointer; text-align: left;
+      padding: 8px 10px; border-radius: 10px; font-size: 0.8rem; cursor: pointer; text-align: left;
     }
     .quick-btn:hover, .quick-btn:active { border-color: var(--cyan); background: rgba(0, 240, 255, 0.14); }
 
     .chat-box {
       background: var(--panel); border: 1px solid var(--cyan-dim); border-radius: 14px;
-      padding: 13px; height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      padding: 12px; height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px;
     }
-    .msg { max-width: 86%; padding: 10px 13px; border-radius: 12px; font-size: 0.92rem; line-height: 1.4; white-space: pre-wrap; }
+    .msg { max-width: 88%; padding: 9px 12px; border-radius: 12px; font-size: 0.9rem; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
     .msg.user { align-self: flex-end; background: rgba(0, 240, 255, 0.16); border: 1px solid rgba(0, 240, 255, 0.35); }
     .msg.jarvis { align-self: flex-start; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); }
-    .msg-sender { font-size: 0.68rem; letter-spacing: 1px; color: var(--cyan); margin-bottom: 3px; text-transform: uppercase; }
+    .msg-sender { font-size: 0.66rem; letter-spacing: 1px; color: var(--cyan); margin-bottom: 3px; text-transform: uppercase; }
 
-    .input-bar { display: flex; gap: 8px; }
+    .tools-card {
+      background: var(--panel); border: 1px solid var(--cyan-dim); border-radius: 14px;
+      padding: 13px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    textarea {
+      width: 100%; min-height: 110px; background: rgba(4, 9, 17, 0.8); border: 1px solid var(--cyan-dim);
+      border-radius: 10px; padding: 10px; color: var(--text); font-size: 0.88rem; resize: vertical; outline: none;
+    }
+    textarea:focus { border-color: var(--cyan); }
+
+    .input-bar { display: flex; gap: 7px; }
     input[type="text"] {
       flex: 1; background: var(--panel); border: 1px solid var(--cyan-dim);
-      border-radius: 12px; padding: 12px 14px; color: var(--text); font-size: 0.95rem; outline: none;
+      border-radius: 12px; padding: 11px 13px; color: var(--text); font-size: 0.93rem; outline: none;
     }
     input[type="text"]:focus { border-color: var(--cyan); }
     .action-btn {
       background: var(--cyan); color: #03101c; border: none; border-radius: 12px;
-      padding: 0 16px; font-weight: 700; cursor: pointer; font-size: 0.92rem;
+      padding: 0 15px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
     }
     .mic-btn {
       background: var(--panel); color: var(--cyan); border: 1px solid var(--cyan);
-      border-radius: 12px; padding: 0 14px; font-size: 1.05rem; cursor: pointer;
+      border-radius: 12px; padding: 0 13px; font-size: 1.02rem; cursor: pointer;
     }
     .mic-btn.listening { background: var(--err); border-color: var(--err); color: #fff; }
   </style>
@@ -158,46 +185,74 @@ HTML_UI = """
 <body>
   <div class="container">
     <header>
-      <div><span class="title">J.A.R.V.I.S.</span><span class="goat-tag">GOAT</span></div>
+      <div><span class="title">J.A.R.V.I.S.</span><span class="goat-tag">GOAT SUITE</span></div>
       <div class="right-head">
-        <button id="voiceToggle" class="voice-toggle" onclick="alternarVozSalida()">🔊 Voz: ON</button>
+        <button id="voiceToggle" class="mini-btn" onclick="alternarVozSalida()">🔊 Voz: ON</button>
+        <button class="mini-btn" onclick="copiarUltimaRespuesta()">📋 Copiar</button>
+        <button class="mini-btn" onclick="limpiarChat()">🗑️ Limpiar</button>
         <button id="installBtn" class="install-btn" onclick="instalarApp()">Instalar</button>
-        <div class="status">
-          <span class="dot"></span>
-          <span>Online</span>
-        </div>
+        <div class="status"><span class="dot"></span><span>Online</span></div>
       </div>
     </header>
 
-    <div id="timerBanner" class="timer-banner">
+    <div class="top-hud">
+      <div id="reactor" class="reactor"></div>
+      <div>
+        <div id="coreState" class="core-label">Núcleo GOAT operativo, Señor</div>
+        <div id="clockLine" class="clock-line">Cargando hora...</div>
+      </div>
+    </div>
+
+    <div id="timerBanner" class="banner">
       <span id="timerText">⏱️ Temporizador: 00:00</span>
       <button onclick="cancelarTemporizador()" style="background:none;border:1px solid var(--gold);color:var(--gold);padding:3px 8px;border-radius:6px;cursor:pointer;">Cancelar</button>
     </div>
 
-    <div class="core-wrapper">
-      <div id="reactor" class="reactor"></div>
-      <div id="coreState" class="core-label">Modo GOAT listo, Señor</div>
+    <div class="tabs">
+      <button id="tabChat" class="tab-btn active" onclick="cambiarTab('chat')">💬 Comando & Chat</button>
+      <button id="tabTools" class="tab-btn" onclick="cambiarTab('tools')">🛠️ Crono, Notas & Atajos</button>
     </div>
 
-    <div class="quick-grid">
-      <button class="quick-btn" onclick="enviarOrden('Abre Spotify')">🎵 Abrir Spotify</button>
-      <button class="quick-btn" onclick="enviarOrden('Abre YouTube')">▶️ Abrir YouTube</button>
-      <button class="quick-btn" onclick="enviarOrden('Abre WhatsApp')">💬 Abrir WhatsApp</button>
-      <button class="quick-btn" onclick="enviarOrden('Pon un temporizador de 5 minutos')">⏱️ Timer 5 min</button>
-      <button class="quick-btn" onclick="enviarOrden('Abre Google')">🌐 Abrir Google</button>
-      <button class="quick-btn" onclick="enviarOrden('Dame un plan rápido y directo para hoy')">⚡ Plan del día</button>
+    <div id="viewChat" class="panel-view active">
+      <div class="quick-grid">
+        <button class="quick-btn" onclick="enviarOrden('Abre fotos')">📸 Abrir Fotos</button>
+        <button class="quick-btn" onclick="enviarOrden('Abre Spotify')">🎵 Abrir Spotify</button>
+        <button class="quick-btn" onclick="enviarOrden('Abre YouTube')">▶️ Abrir YouTube</button>
+        <button class="quick-btn" onclick="enviarOrden('Abre Classroom')">🎓 Classroom</button>
+        <button class="quick-btn" onclick="enviarOrden('Abre WhatsApp')">💬 WhatsApp</button>
+        <button class="quick-btn" onclick="enviarOrden('Abre Google')">🌐 Google</button>
+        <button class="quick-btn" onclick="enviarOrden('Pon un temporizador de 5 minutos')">⏱️ Timer 5 min</button>
+        <button class="quick-btn" onclick="enviarOrden('Dame un plan rápido para hoy')">⚡ Plan del día</button>
+      </div>
+
+      <div id="chatBox" class="chat-box"></div>
     </div>
 
-    <div id="chatBox" class="chat-box">
-      <div class="msg jarvis">
-        <div class="msg-sender">J.A.R.V.I.S.</div>
-        Protocolo GOAT activo en la nube, Señor. Pídame que abra Spotify, YouTube, busque algo o ponga un temporizador y lo ejecuto al momento.
+    <div id="viewTools" class="panel-view">
+      <div class="tools-card">
+        <div style="font-weight:700;color:var(--cyan);font-size:0.88rem;">⏱️ Cronómetro en directo</div>
+        <div class="row-flex">
+          <span id="chronoDisplay" style="font-size:1.25rem;font-weight:700;min-width:95px;">00:00.0</span>
+          <button class="mini-btn" onclick="iniciarCrono()">Iniciar</button>
+          <button class="mini-btn" onclick="pausarCrono()">Pausar</button>
+          <button class="mini-btn" onclick="resetCrono()">Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="tools-card">
+        <div style="font-weight:700;color:var(--cyan);font-size:0.88rem;">📝 Bloc de notas rápido (guardado en este dispositivo)</div>
+        <textarea id="quickNotes" placeholder="Escribe aquí notas, tareas o recordatorios rápidos..."></textarea>
+        <div class="row-flex">
+          <button class="mini-btn" onclick="guardarNotas()">💾 Guardar notas</button>
+          <button class="mini-btn" onclick="enviarOrden('Resume mis notas guardadas: ' + document.getElementById('quickNotes').value)">✨ Resumir con Jarvis</button>
+          <span id="notesStatus" style="font-size:0.78rem;color:var(--muted);"></span>
+        </div>
       </div>
     </div>
 
     <form class="input-bar" onsubmit="manejarEnvio(event)">
       <button type="button" id="micBtn" class="mic-btn" title="Hablar" onclick="activarVoz()">🎙️</button>
-      <input type="text" id="cmdInput" placeholder="Ej: Abre Spotify, busca música en YouTube, temporizador de 3 min..." autocomplete="off" />
+      <input type="text" id="cmdInput" placeholder="Ej: Abre fotos, pon un temporizador de 3 min, calcula 144 / 12..." autocomplete="off" />
       <button type="submit" class="action-btn">Enviar</button>
     </form>
   </div>
@@ -223,6 +278,26 @@ HTML_UI = """
       installBtn.style.display = 'none';
     }
 
+    // Reloj y fecha en vivo
+    const clockLine = document.getElementById('clockLine');
+    function actualizarReloj() {
+      const ahora = new Date();
+      clockLine.textContent = ahora.toLocaleDateString('es-ES', {
+        weekday: 'long', day: 'numeric', month: 'long'
+      }) + ' · ' + ahora.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+    actualizarReloj();
+    setInterval(actualizarReloj, 1000);
+
+    // Pestañas
+    function cambiarTab(nombre) {
+      document.getElementById('tabChat').classList.toggle('active', nombre === 'chat');
+      document.getElementById('tabTools').classList.toggle('active', nombre === 'tools');
+      document.getElementById('viewChat').classList.toggle('active', nombre === 'chat');
+      document.getElementById('viewTools').classList.toggle('active', nombre === 'tools');
+    }
+
+    // Voz de salida
     let vozActiva = true;
     const voiceToggle = document.getElementById('voiceToggle');
     function alternarVozSalida() {
@@ -241,7 +316,7 @@ HTML_UI = """
       window.speechSynthesis.speak(utter);
     }
 
-    // Temporizador visual en el dispositivo
+    // Temporizador
     let timerInterval = null;
     const timerBanner = document.getElementById('timerBanner');
     const timerText = document.getElementById('timerText');
@@ -262,7 +337,7 @@ HTML_UI = """
           clearInterval(timerInterval);
           timerBanner.style.display = 'none';
           const aviso = '¡Tiempo cumplido, Señor! Su temporizador ha finalizado.';
-          agregarMensaje('J.A.R.V.I.S.', aviso, 'jarvis');
+          registrarMensaje('J.A.R.V.I.S.', aviso, 'jarvis');
           hablarEnDispositivo(aviso);
         } else {
           render();
@@ -275,7 +350,56 @@ HTML_UI = """
       timerBanner.style.display = 'none';
     }
 
+    // Cronómetro
+    let chronoStart = null;
+    let chronoElapsed = 0;
+    let chronoTimer = null;
+    const chronoDisplay = document.getElementById('chronoDisplay');
+
+    function renderChrono(ms) {
+      const totalSec = ms / 1000;
+      const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const secs = (totalSec % 60).toFixed(1).padStart(4, '0');
+      chronoDisplay.textContent = `${mins}:${secs}`;
+    }
+
+    function iniciarCrono() {
+      if (chronoTimer) return;
+      chronoStart = performance.now() - chronoElapsed;
+      chronoTimer = setInterval(() => {
+        chronoElapsed = performance.now() - chronoStart;
+        renderChrono(chronoElapsed);
+      }, 100);
+    }
+
+    function pausarCrono() {
+      if (!chronoTimer) return;
+      clearInterval(chronoTimer);
+      chronoTimer = null;
+    }
+
+    function resetCrono() {
+      pausarCrono();
+      chronoElapsed = 0;
+      renderChrono(0);
+    }
+
+    // Notas locales
+    const quickNotes = document.getElementById('quickNotes');
+    const notesStatus = document.getElementById('notesStatus');
+    quickNotes.value = localStorage.getItem('jarvis_notes') || '';
+    function guardarNotas() {
+      localStorage.setItem('jarvis_notes', quickNotes.value);
+      notesStatus.textContent = 'Guardado ✓';
+      setTimeout(() => { notesStatus.textContent = ''; }, 2000);
+    }
+
+    // Apps y webs
     const APPS_WEB = {
+      'google fotos': 'https://photos.google.com',
+      'fotos': 'https://photos.google.com',
+      'galeria': 'https://photos.google.com',
+      'galería': 'https://photos.google.com',
       'spotify': 'https://open.spotify.com',
       'youtube': 'https://www.youtube.com',
       'google': 'https://www.google.com',
@@ -283,15 +407,69 @@ HTML_UI = """
       'netflix': 'https://www.netflix.com',
       'twitch': 'https://www.twitch.tv',
       'gmail': 'https://mail.google.com',
+      'correo': 'https://mail.google.com',
+      'drive': 'https://drive.google.com',
+      'classroom': 'https://classroom.google.com',
+      'traductor': 'https://translate.google.com',
+      'wikipedia': 'https://es.wikipedia.org',
+      'mapas': 'https://maps.google.com',
+      'maps': 'https://maps.google.com',
+      'calendario': 'https://calendar.google.com',
+      'github': 'https://github.com',
+      'reddit': 'https://www.reddit.com',
       'instagram': 'https://www.instagram.com',
       'tiktok': 'https://www.tiktok.com',
       'amazon': 'https://www.amazon.es'
     };
 
+    function esAppleMovil() {
+      return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+             (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    function abrirEnEsteDispositivo(clave, urlWeb) {
+      if ((clave === 'fotos' || clave === 'galeria' || clave === 'galería') && esAppleMovil()) {
+        window.location.href = 'photos-redirect://';
+        setTimeout(() => {
+          window.open(urlWeb, '_blank');
+        }, 700);
+        return;
+      }
+      window.open(urlWeb, '_blank');
+    }
+
+    function calcularExpresionSegura(expr) {
+      const limpia = expr.replace(/,/g, '.').replace(/x/gi, '*').replace(/÷/g, '/');
+      if (!/^[0-9+\-*/().%\s]+$/.test(limpia)) return null;
+      try {
+        const res = Function('"use strict"; return (' + limpia + ')')();
+        return (typeof res === 'number' && Number.isFinite(res)) ? res : null;
+      } catch {
+        return null;
+      }
+    }
+
     function ejecutarAccionLocal(texto) {
       const t = texto.toLowerCase().trim();
 
-      // 1. Temporizador ("pon un temporizador de 5 minutos" / "temporizador de 30 segundos")
+      // Hora / fecha instantánea
+      if (t === 'qué hora es' || t === 'que hora es' || t === 'dime la hora') {
+        return 'Son las ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) + ', Señor.';
+      }
+      if (t === 'qué día es' || t === 'que dia es' || t === 'qué fecha es' || t === 'que fecha es') {
+        return 'Hoy es ' + new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ', Señor.';
+      }
+
+      // Cálculo rápido
+      const matchCalc = t.match(/^(?:calcula|cuanto es|cuánto es)\s+(.+)$/);
+      if (matchCalc) {
+        const val = calcularExpresionSegura(matchCalc[1]);
+        if (val !== null) {
+          return `El resultado es ${val}, Señor.`;
+        }
+      }
+
+      // Temporizador
       const matchMin = t.match(/temporizador(?:\s+de)?\s+(\d+)\s*min/);
       const matchSeg = t.match(/temporizador(?:\s+de)?\s+(\d+)\s*seg/);
       if (matchMin) {
@@ -305,7 +483,7 @@ HTML_UI = """
         return `Temporizador configurado a ${segs} segundos, Señor.`;
       }
 
-      // 2. Búsquedas directas ("busca X en youtube" / "pon X en youtube" / "busca X")
+      // Búsquedas directas
       const matchYT = t.match(/(?:busca|pon|reproduce)\s+(.+?)\s+en\s+youtube$/);
       if (matchYT) {
         const q = encodeURIComponent(matchYT[1].trim());
@@ -320,12 +498,14 @@ HTML_UI = """
         return `Buscando "${matchBuscar[1].trim()}" en Google, Señor.`;
       }
 
-      // 3. Abrir apps / webs ("abre spotify", "abrir youtube", "pon spotify", etc.)
-      if (t.includes('abre ') || t.includes('abrir ') || t.startsWith('pon ') || t.startsWith('lanza ')) {
-        for (const [nombre, url] of Object.entries(APPS_WEB)) {
+      // Abrir apps / webs
+      if (t.includes('abre ') || t.includes('abrir ') || t.startsWith('pon ') || t.startsWith('lanza ') || t.startsWith('ver ')) {
+        const claves = Object.keys(APPS_WEB).sort((a, b) => b.length - a.length);
+        for (const nombre of claves) {
           if (t.includes(nombre)) {
-            window.open(url, '_blank');
-            return `Abriendo ${nombre.charAt(0).toUpperCase() + nombre.slice(1)} en este dispositivo, Señor.`;
+            abrirEnEsteDispositivo(nombre, APPS_WEB[nombre]);
+            const titulo = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+            return `Abriendo ${titulo} en este dispositivo, Señor.`;
           }
         }
       }
@@ -338,9 +518,11 @@ HTML_UI = """
     const reactor = document.getElementById('reactor');
     const coreState = document.getElementById('coreState');
     const micBtn = document.getElementById('micBtn');
-    const historial = [];
 
-    function agregarMensaje(autor, texto, tipo) {
+    let ultimaRespuestaJarvis = '';
+    let historial = JSON.parse(localStorage.getItem('jarvis_history') || '[]');
+
+    function pintarMensajeDOM(autor, texto, tipo) {
       const div = document.createElement('div');
       div.className = 'msg ' + tipo;
       div.innerHTML = `<div class="msg-sender">${autor}</div>${texto}`;
@@ -348,20 +530,67 @@ HTML_UI = """
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
+    function registrarMensaje(autor, texto, tipo, guardarHist = true) {
+      pintarMensajeDOM(autor, texto, tipo);
+      if (tipo === 'jarvis') {
+        ultimaRespuestaJarvis = texto;
+      }
+      if (guardarHist && (tipo === 'user' || tipo === 'jarvis')) {
+        historial.push({ role: tipo === 'user' ? 'user' : 'model', text: texto, author: autor });
+        historial = historial.slice(-24);
+        localStorage.setItem('jarvis_history', JSON.stringify(historial));
+      }
+    }
+
+    function cargarHistorialGuardado() {
+      if (!historial.length) {
+        pintarMensajeDOM(
+          'J.A.R.V.I.S.',
+          'Protocolo GOAT SUITE activo, Señor. Pídame abrir Fotos, Spotify, YouTube, poner un temporizador o consultar cualquier cosa.',
+          'jarvis'
+        );
+        return;
+      }
+      for (const item of historial) {
+        const tipo = item.role === 'user' ? 'user' : 'jarvis';
+        const autor = item.author || (tipo === 'user' ? 'Señor' : 'J.A.R.V.I.S.');
+        pintarMensajeDOM(autor, item.text, tipo);
+        if (tipo === 'jarvis') ultimaRespuestaJarvis = item.text;
+      }
+    }
+    cargarHistorialGuardado();
+
+    function limpiarChat() {
+      historial = [];
+      localStorage.removeItem('jarvis_history');
+      chatBox.innerHTML = '';
+      pintarMensajeDOM('J.A.R.V.I.S.', 'Historial limpiado, Señor. Listo para nuevas órdenes.', 'jarvis');
+    }
+
+    async function copiarUltimaRespuesta() {
+      if (!ultimaRespuestaJarvis || !navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(ultimaRespuestaJarvis);
+        coreState.textContent = 'Respuesta copiada ✓';
+        setTimeout(() => { coreState.textContent = 'Núcleo GOAT operativo, Señor'; }, 1800);
+      } catch {}
+    }
+
     async function enviarOrden(texto) {
       const limpio = texto.trim();
       if (!limpio) return;
+      cambiarTab('chat');
 
-      agregarMensaje('Señor', limpio, 'user');
+      registrarMensaje('Señor', limpio, 'user');
       reactor.classList.add('busy');
       coreState.textContent = 'Ejecutando...';
 
       const accion = ejecutarAccionLocal(limpio);
       if (accion) {
-        agregarMensaje('J.A.R.V.I.S.', accion, 'jarvis');
+        registrarMensaje('J.A.R.V.I.S.', accion, 'jarvis');
         hablarEnDispositivo(accion);
         reactor.classList.remove('busy');
-        coreState.textContent = 'Modo GOAT listo, Señor';
+        coreState.textContent = 'Núcleo GOAT operativo, Señor';
         return;
       }
 
@@ -373,14 +602,13 @@ HTML_UI = """
         });
         const data = await res.json();
         const reply = data.reply || data.error || 'Sin respuesta.';
-        historial.push({ role: 'user', text: limpio }, { role: 'model', text: reply });
-        agregarMensaje('J.A.R.V.I.S.', reply, 'jarvis');
+        registrarMensaje('J.A.R.V.I.S.', reply, 'jarvis');
         hablarEnDispositivo(reply);
       } catch (err) {
-        agregarMensaje('Sistema', 'No se pudo conectar con la nube.', 'jarvis');
+        registrarMensaje('Sistema', 'No se pudo conectar con la nube.', 'jarvis', false);
       } finally {
         reactor.classList.remove('busy');
-        coreState.textContent = 'Modo GOAT listo, Señor';
+        coreState.textContent = 'Núcleo GOAT operativo, Señor';
       }
     }
 
@@ -409,7 +637,7 @@ HTML_UI = """
       recognition.onend = () => {
         micBtn.classList.remove('listening');
         if (!reactor.classList.contains('busy')) {
-          coreState.textContent = 'Modo GOAT listo, Señor';
+          coreState.textContent = 'Núcleo GOAT operativo, Señor';
         }
       };
       recognition.start();
@@ -442,7 +670,7 @@ def icon():
 
 @app.route("/health", methods=["GET"])
 def health():
-    return jsonify({"status": "ok", "mode": "cloud-goat"})
+    return jsonify({"status": "ok", "mode": "cloud-goat-suite"})
 
 
 @app.route("/command", methods=["POST"])
@@ -471,8 +699,8 @@ def command():
             config=types.GenerateContentConfig(
                 system_instruction=(
                     "Eres J.A.R.V.I.S. en modo GOAT: rápido, resolutivo, elegante y directo en español. "
-                    "Dirígete al usuario como 'Señor'. Responde de forma concisa y útil, sin rodeos ni "
-                    "excusas de que no puedes abrir webs o apps básicas en su dispositivo."
+                    "Dirígete al usuario como 'Señor'. Nunca des tutoriales largos ni expliques cómo "
+                    "abrir apps manualmente; responde en 1 o 2 frases cortas, claras y listas para oírse."
                 ),
                 temperature=0.55,
             ),
@@ -480,4 +708,5 @@ def command():
         reply = (response.text or "").strip() or "A sus órdenes, Señor."
         return jsonify({"reply": reply})
     except Exception as e:
-        return jsonify({"error": f"Error en el núcleo: {e}"}), 500
+      return jsonify ({"error": f" Error en el núcleo {e}"}), 500
+      
